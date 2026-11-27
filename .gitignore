@@ -6,6 +6,8 @@ chroma_db/
 
 # Şirket belgeleri gizli olabilir; PDF'ler varsayılan olarak yüklenmez
 *.pdf
+# Demo için kurgusal örnek belge yüklenir
+!iade_politikasi.pdf
 
 # Python
 __pycache__/

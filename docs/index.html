@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kurumsal RAG Asistanı</title>
+<meta name="description" content="Şirket PDF belgelerini okuyup kaynak göstererek soru cevaplayan yapay zekâ asistanı.">
+<style>
+  :root{--bg:#0b1020;--panel:#121a33;--line:#243056;--text:#e8ecf8;--muted:#9aa6c7;--accent:#7c8cff;--accent2:#5ee1c6}
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--text);line-height:1.6}
+  a{color:inherit;text-decoration:none}
+  .wrap{max-width:1040px;margin:0 auto;padding:0 24px}
+  nav{display:flex;justify-content:space-between;align-items:center;padding:22px 0}
+  .logo{font-weight:700;letter-spacing:.2px}
+  .logo span{color:var(--accent2)}
+  nav .links a{color:var(--muted);margin-left:22px;font-size:15px}
+  nav .links a:hover{color:var(--text)}
+  .hero{padding:72px 0 56px;text-align:center}
+  .tag{display:inline-block;border:1px solid var(--line);color:var(--muted);border-radius:999px;padding:6px 14px;font-size:13px;margin-bottom:22px}
+  h1{font-size:clamp(34px,5.5vw,56px);line-height:1.12;font-weight:800;max-width:820px;margin:0 auto}
+  h1 em{font-style:normal;background:linear-gradient(90deg,var(--accent),var(--accent2));-webkit-background-clip:text;background-clip:text;color:transparent}
+  .hero p{color:var(--muted);font-size:18px;max-width:640px;margin:20px auto 34px}
+  .btns{display:flex;gap:14px;justify-content:center;flex-wrap:wrap}
+  .btn{padding:14px 24px;border-radius:12px;font-weight:600;font-size:16px;transition:transform .15s}
+  .btn:hover{transform:translateY(-2px)}
+  .primary{background:var(--accent);color:#0b1020}
+  .ghost{border:1px solid var(--line);color:var(--text)}
+  section{padding:56px 0}
+  h2{font-size:28px;margin-bottom:8px}
+  .sub{color:var(--muted);margin-bottom:32px}
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:16px}
+  .card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:24px}
+  .card .ic{font-size:26px;margin-bottom:12px}
+  .card h3{font-size:17px;margin-bottom:6px}
+  .card p{color:var(--muted);font-size:15px}
+  .flow{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:center}
+  .step{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px 18px;font-weight:600;font-size:15px}
+  .arrow{color:var(--accent2);font-weight:700}
+  .stack{display:flex;flex-wrap:wrap;gap:10px}
+  .chip{border:1px solid var(--line);border-radius:999px;padding:8px 16px;font-size:14px;color:var(--muted)}
+  .cta{text-align:center;background:linear-gradient(135deg,#18214a,#11283a);border:1px solid var(--line);border-radius:20px;padding:48px 24px;margin:24px 0 64px}
+  .cta p{color:var(--muted);margin:10px 0 26px}
+  footer{border-top:1px solid var(--line);padding:26px 0;color:var(--muted);font-size:14px;text-align:center}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <nav>
+    <div class="logo">💬 Kurumsal RAG <span>Asistanı</span></div>
+    <div class="links">
+      <a href="#ozellikler">Özellikler</a>
+      <a href="#nasil">Nasıl çalışır</a>
+      <a href="https://github.com/Olgunbaba1235/kurumsal-rag-gemini">GitHub</a>
+    </div>
+  </nav>
+
+  <header class="hero">
+    <div class="tag">Retrieval-Augmented Generation · Gemini · Streamlit</div>
+    <h1>Şirket belgelerinize <em>soru sorun</em>, kaynağıyla cevap alın</h1>
+    <p>PDF politikalarınızı okuyan, yalnızca belgedeki bilgilere dayanarak Türkçe ve profesyonel cevaplar veren yapay zekâ destek asistanı.</p>
+    <div class="btns">
+      <a class="btn primary" href="https://kurumsal-rag-pro.streamlit.app/">▶ Canlı demoyu aç</a>
+      <a class="btn ghost" href="https://github.com/Olgunbaba1235/kurumsal-rag-gemini">Kaynak kodu</a>
+    </div>
+  </header>
+
+  <section id="ozellikler">
+    <h2>Özellikler</h2>
+    <p class="sub">Müşteri destek ekipleri için güvenilir, kaynak gösteren bir bilgi asistanı.</p>
+    <div class="grid">
+      <div class="card"><div class="ic">📄</div><h3>PDF'ten otomatik okuma</h3><p>Belge sayfa sayfa okunur, anlam bütünlüğü korunarak parçalara bölünür.</p></div>
+      <div class="card"><div class="ic">🔎</div><h3>Anlamsal arama</h3><p>ChromaDB vektör veritabanı, soruya en alakalı 3 parçayı saniyeler içinde bulur.</p></div>
+      <div class="card"><div class="ic">🧠</div><h3>Uydurmayan cevaplar</h3><p>Gemini yalnızca bulunan parçalara dayanır; bilgi yoksa açıkça söyler.</p></div>
+      <div class="card"><div class="ic">📚</div><h3>Kaynak gösterimi</h3><p>Her cevap, dayandığı sayfa numaraları ve belge parçalarıyla birlikte gelir.</p></div>
+    </div>
+  </section>
+
+  <section id="nasil">
+    <h2>Nasıl çalışır?</h2>
+    <p class="sub">Klasik RAG mimarisi, beş adımda.</p>
+    <div class="flow">
+      <div class="step">📄 PDF</div><span class="arrow">→</span>
+      <div class="step">✂️ Parçalama</div><span class="arrow">→</span>
+      <div class="step">🗂️ ChromaDB</div><span class="arrow">→</span>
+      <div class="step">🔎 En alakalı 3 parça</div><span class="arrow">→</span>
+      <div class="step">🧠 Gemini cevabı</div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Teknolojiler</h2>
+    <p class="sub">Tamamen Python ile, modüler üç dosyalık mimari.</p>
+    <div class="stack">
+      <span class="chip">Python</span><span class="chip">Streamlit</span><span class="chip">ChromaDB</span>
+      <span class="chip">Google Gemini (google-genai)</span><span class="chip">pypdf</span><span class="chip">python-dotenv</span>
+    </div>
+  </section>
+
+  <div class="cta">
+    <h2>Hemen deneyin</h2>
+    <p>Örnek iade politikası üzerinde asistanla konuşun.</p>
+    <a class="btn primary" href="https://kurumsal-rag-pro.streamlit.app/">▶ Canlı demoyu aç</a>
+  </div>
+</div>
+<footer>© 2026 Olgunbaba1235 · <a href="https://github.com/Olgunbaba1235/kurumsal-rag-gemini">GitHub</a></footer>
+</body>
+</html>
